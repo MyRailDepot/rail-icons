@@ -1,0 +1,11 @@
+.DS_Store
+_bmad
+_bmad-output
+.claude
+node_modules
+docs/railfont-migration-brief.md
+
+# generate pipeline output (scripts/generate.js, tsdown) — never hand-authored
+dist
+src/generated
+build

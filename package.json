@@ -1,0 +1,42 @@
+{
+  "name": "@myraildepot/rail-icons",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./sprite.svg": "./dist/sprite.svg"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "build": "pnpm generate && tsdown && node scripts/copy-sprite.js && publint",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "2.4.11",
+    "happy-dom": "20.11.1",
+    "publint": "^0.3.22",
+    "svgo": "^4.0.2",
+    "tsdown": "0.22.13",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10",
+    "vue": "^3.5.40"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}
