@@ -1,6 +1,6 @@
 # @myraildepot/rail-icons
 
-A modern, tree-shakeable Vue 3 icon library for model-railway iconography — direction, lighting, and turnout icons today, with DCC decoder-function icons planned next. Every icon ships two ways: as a Vue component, and as a framework-agnostic SVG sprite. Ships with TypeScript declarations. ESM only (no CommonJS/`require`).
+A modern, tree-shakeable Vue 3 icon library for model-railway iconography — direction, turnout, and DCC decoder-function icons (headlights, sound, doors, pantographs, and more). Every icon ships two ways: as a Vue component, and as a framework-agnostic SVG sprite. Ships with TypeScript declarations. ESM only (no CommonJS/`require`).
 
 ## Installation
 
@@ -12,7 +12,7 @@ Requires `vue@^3.5.0` as a peer dependency and Node `>=24`.
 
 ## Using a Vue component
 
-Every icon is exported by its PascalCase name (22 icons today — see [Finding an icon](#finding-an-icon) below).
+Every icon is exported by its PascalCase name (52 icons today — see [Finding an icon](#finding-an-icon) below).
 
 ```vue
 <script setup>
