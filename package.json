@@ -2,6 +2,10 @@
   "name": "@myraildepot/rail-icons",
   "version": "1.0.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MyRailDepot/rail-icons"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
