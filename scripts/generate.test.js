@@ -266,7 +266,7 @@ describe('planStage4', () => {
   it('rejects an entry whose tags is present but not an array', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage4-'))
     try {
-      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'lighting', tags: 'front' } })
+      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'direction', tags: 'front' } })
       expect(() => planStage4([monoRecord('headlight')], categoriesPath)).toThrow(/tags must be an array/)
     } finally {
       rmSync(dir, { recursive: true, force: true })
@@ -277,8 +277,8 @@ describe('planStage4', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage4-'))
     try {
       const categoriesPath = writeCategoriesFile(dir, {
-        headlight: { category: 'lighting', tags: ['light', 'front'] },
-        'interior-light': { category: 'lighting', tags: [] },
+        headlight: { category: 'direction', tags: ['light', 'front'] },
+        'interior-light': { category: 'direction', tags: [] },
       })
       const records = [
         { ...monoRecord('headlight'), gridExempt: false, colorMode: 'mono' },
@@ -286,8 +286,8 @@ describe('planStage4', () => {
       ]
       const manifest = planStage4(records, categoriesPath)
       expect(manifest).toEqual([
-        { name: 'headlight', category: 'lighting', tags: ['light', 'front'], colorMode: 'mono', gridExempt: false },
-        { name: 'interior-light', category: 'lighting', tags: [], colorMode: 'multi', gridExempt: true },
+        { name: 'headlight', category: 'direction', tags: ['light', 'front'], colorMode: 'mono', gridExempt: false },
+        { name: 'interior-light', category: 'direction', tags: [], colorMode: 'multi', gridExempt: true },
       ])
     } finally {
       rmSync(dir, { recursive: true, force: true })
@@ -297,7 +297,7 @@ describe('planStage4', () => {
   it('defaults tags to [] when the entry omits it', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage4-'))
     try {
-      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'lighting' } })
+      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'direction' } })
       const manifest = planStage4([monoRecord('headlight')], categoriesPath)
       expect(manifest[0].tags).toEqual([])
     } finally {
@@ -309,8 +309,8 @@ describe('planStage4', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage4-'))
     try {
       const categoriesPath = writeCategoriesFile(dir, {
-        headlight: { category: 'lighting', tags: [] },
-        'removed-icon': { category: 'lighting', tags: [] },
+        headlight: { category: 'direction', tags: [] },
+        'removed-icon': { category: 'direction', tags: [] },
       })
       const manifest = planStage4([monoRecord('headlight')], categoriesPath)
       expect(manifest).toHaveLength(1)
@@ -422,11 +422,11 @@ describe('runStage4', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage4-'))
     const outPath = join(dir, 'manifest.json')
     try {
-      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'lighting', tags: ['front'] } })
+      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'direction', tags: ['front'] } })
       runStage4([monoRecord('headlight')], categoriesPath, outPath)
       const manifest = JSON.parse(readFileSync(outPath, 'utf8'))
       expect(manifest).toEqual([
-        { name: 'headlight', category: 'lighting', tags: ['front'], colorMode: 'mono', gridExempt: false },
+        { name: 'headlight', category: 'direction', tags: ['front'], colorMode: 'mono', gridExempt: false },
       ])
     } finally {
       rmSync(dir, { recursive: true, force: true })
@@ -437,7 +437,7 @@ describe('runStage4', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage4-'))
     const outPath = join(dir, 'nested', 'manifest.json')
     try {
-      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'lighting', tags: [] } })
+      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'direction', tags: [] } })
       runStage4([monoRecord('headlight')], categoriesPath, outPath)
       expect(existsSync(outPath)).toBe(true)
     } finally {
@@ -449,7 +449,7 @@ describe('runStage4', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage4-'))
     const outPath = join(dir, 'manifest.json')
     try {
-      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'lighting', tags: [] } })
+      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'direction', tags: [] } })
       const badRecords = [monoRecord('headlight'), monoRecord('unknown-icon')]
       expect(() => runStage4(badRecords, categoriesPath, outPath)).toThrow(/no entry in/)
       expect(existsSync(outPath)).toBe(false)
@@ -475,7 +475,7 @@ describe('runStage5', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage5-'))
     const outPath = join(dir, 'showcase.html')
     try {
-      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'lighting' } })
+      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'direction' } })
       runStage5([monoRecord('headlight')], categoriesPath, outPath)
       const html = readFileSync(outPath, 'utf8')
       expect(html).toMatch(/^<!doctype html>/i)
@@ -492,7 +492,7 @@ describe('runStage5', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage5-'))
     const outPath = join(dir, 'showcase.html')
     try {
-      const categoriesPath = writeCategoriesFile(dir, { '3d-icon': { category: 'lighting' } })
+      const categoriesPath = writeCategoriesFile(dir, { '3d-icon': { category: 'direction' } })
       expect(() => runStage5([monoRecord('3d-icon')], categoriesPath, outPath)).toThrow(/not a safe SVG\/XML id/)
       expect(existsSync(outPath)).toBe(false)
     } finally {
@@ -528,14 +528,14 @@ describe('runStage5', () => {
     const outPath = join(dir, 'showcase.html')
     try {
       const categoriesPath = writeCategoriesFile(dir, {
-        headlight: { category: 'lighting' },
-        'interior-light': { category: 'lighting' },
+        headlight: { category: 'direction' },
+        'interior-light': { category: 'direction' },
       })
       runStage5([monoRecord('headlight'), monoRecord('interior-light')], categoriesPath, outPath)
       const html = readFileSync(outPath, 'utf8')
       expect(html).toContain('<use href="#headlight">')
       expect(html).toContain('<use href="#interior-light">')
-      expect((html.match(/lighting/g) || []).length).toBe(1)
+      expect((html.match(/direction/g) || []).length).toBe(1)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -545,11 +545,10 @@ describe('runStage5', () => {
     const dir = mkdtempSync(join(tmpdir(), 'rail-icons-stage5-'))
     const outPath = join(dir, 'showcase.html')
     try {
-      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'lighting' } })
+      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'turnout' } })
       runStage5([monoRecord('headlight')], categoriesPath, outPath)
       const html = readFileSync(outPath, 'utf8')
       expect(html).not.toContain('direction')
-      expect(html).not.toContain('turnout')
       expect(html).not.toContain('decoder-function')
     } finally {
       rmSync(dir, { recursive: true, force: true })
@@ -577,10 +576,10 @@ describe('runStage5', () => {
       // through the public API), so this exercises categorySectionHtml's escaping
       // call directly to confirm it's wired up, rather than asserting it via an
       // unreachable adversarial category value.
-      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'lighting' } })
+      const categoriesPath = writeCategoriesFile(dir, { headlight: { category: 'direction' } })
       runStage5([monoRecord('headlight')], categoriesPath, outPath)
       const html = readFileSync(outPath, 'utf8')
-      expect(html).toContain('<h2>lighting</h2>')
+      expect(html).toContain('<h2>direction</h2>')
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -603,7 +602,7 @@ describe('runStage5', () => {
         expect(html).toContain(`<symbol id="${record.name}"`)
         expect(html).toContain(`<use href="#${record.name}">`)
       }
-      expect((html.match(/<section/g) || []).length).toBe(4)
+      expect((html.match(/<section/g) || []).length).toBe(3)
       expect((html.match(/<li>/g) || []).length).toBe(records.length)
     } finally {
       rmSync(scratchDir, { recursive: true, force: true })

@@ -297,7 +297,7 @@ export function runStage3(records, outPath) {
 // Iteration order is load-bearing: runStage5 (stage 5) iterates this Set
 // directly to fix the showcase's category display order. Keep it in this
 // exact sequence — don't alphabetize or otherwise reorder it.
-const VALID_CATEGORIES = new Set(['direction', 'lighting', 'turnout', 'decoder-function'])
+const VALID_CATEGORIES = new Set(['direction', 'turnout', 'decoder-function'])
 
 /** A missing categories file is tolerated as an empty map; a malformed one is not. */
 function loadCategories(categoriesPath) {
